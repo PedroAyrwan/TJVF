@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - Minha Gestão TJVF</title>
+    
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="inicio.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .color-red { 
+            background: rgba(239, 68, 68, 0.2); 
+            color: #f87171; 
+        }
+        .card-destaque-admin {
+            border: 1px solid rgba(248, 113, 113, 0.3);
+        }
+        .card-destaque-admin:hover {
+            background: rgba(239, 68, 68, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <header class="dash-header">
+            <div class="user-info">
+                <img src="../imagens/icon-padrão.png" alt="Avatar" class="header-logo" id="header-avatar">
+                
+                <div class="text-info">
+                    <p class="welcome-text" id="saudacao-texto">Bem-vindo,</p>
+                    <h2 id="user-name">Carregando...</h2>
+                    <span id="user-role" class="role-badge">...</span>
+                </div>
+            </div>
+            
+            <button onclick="fazerLogout()" class="btn-logout" title="Sair do sistema">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </header>
+
+        <div class="quick-stats glass-card">
+            <div class="stat-item">
+                <span class="stat-label">Próxima Reunião</span>
+                <span class="stat-value">25/01 <small>(Sáb)</small></span>
+            </div>
+            <div class="vr"></div> 
+            <div class="stat-item">
+                <span class="stat-label">Minha Situação</span>
+                <span class="stat-value status-ok">Regular</span>
+            </div>
+        </div>
+
+        <div class="menu-grid">
+            
+            <div class="menu-card glass-card" onclick="window.location.href='../tesouraria/dashboard-inicial.html'">
+                <div class="icon-box color-blue">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+                <div class="card-text">
+                    <h3>Tesouraria</h3>
+                    <p>Meus pagamentos</p>
+                </div>
+            </div>
+
+            <div id="card-admin" class="menu-card glass-card card-destaque-admin" style="display: none;" onclick="window.location.href='../tesouraria/dashboard-admin.html'">
+                <div class="icon-box color-red">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div class="card-text">
+                    <h3>Gestão Financeira</h3>
+                    <p>Painel do Tesoureiro</p>
+                </div>
+            </div>
+
+            <div class="menu-card glass-card" onclick="window.location.href='../secretaria/dashboard.html'">
+                <div class="icon-box color-green">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <div class="card-text">
+                    <h3>Secretaria</h3>
+                    <p>Atas e documentos</p>
+                </div>
+            </div>
+
+            <div class="menu-card glass-card">
+                <div class="icon-box color-purple">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div class="card-text">
+                    <h3>Frequência</h3>
+                    <p>Presença em reuniões</p>
+                </div>
+            </div>
+
+            <div class="menu-card glass-card" onclick="window.location.href='../meu-perfil/perfil.html'">
+                <div class="icon-box color-orange">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+                <div class="card-text">
+                    <h3>Meu Perfil</h3>
+                    <p>Dados cadastrais</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="inicio.js"></script>
+</body>
+</html>

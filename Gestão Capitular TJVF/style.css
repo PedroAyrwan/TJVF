@@ -1,0 +1,152 @@
+/* Reset e Configurações Básicas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Fundo Escuro com Imagem (Igual ao Perfil) */
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('imagens/fundo-login.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* Cor do texto geral */
+    color: white; 
+}
+
+/* Container Principal */
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+/* --- CARTÃO GLASSMORPHISM (Estilo Vidro) --- */
+.glass-card-login {
+    background: rgba(255, 255, 255, 0.1); /* Transparente */
+    backdrop-filter: blur(12px);           /* Borra o fundo */
+    -webkit-backdrop-filter: blur(12px);
+    
+    padding: 40px 30px;
+    border-radius: 16px;
+    
+    /* Borda fina e sombra para dar profundidade */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    
+    text-align: center;
+}
+
+/* Estilo da Imagem do Logo */
+.logo-img {
+    width: 110px;
+    height: auto;
+    margin-bottom: 20px;
+    /* Adicionei um brilho suave no logo */
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); 
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: white; /* Texto Branco */
+}
+
+p.subtitle {
+    color: rgba(255, 255, 255, 0.7); /* Branco levemente transparente */
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+/* Formulário */
+.form-group {
+    margin-bottom: 1.25rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0.5rem;
+}
+
+/* Inputs Modernos (Vidro Escuro) */
+input {
+    width: 100%;
+    padding: 12px 15px;
+    
+    /* Fundo escuro transparente para ler melhor o texto */
+    background: rgba(0, 0, 0, 0.3); 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+input:focus {
+    outline: none;
+    border-color: #007bff; /* Azul ao focar */
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Botão Principal */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    
+    /* Azul padrão do sistema */
+    background-color: #007bff; 
+    color: white;
+    
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.btn-login:hover {
+    background-color: #0056b3;
+    transform: scale(1.02);
+}
+
+.btn-login:active {
+    transform: scale(0.98);
+}
+
+/* Link de Recuperação */
+.forgot-password {
+    display: block;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.forgot-password:hover {
+    color: white;
+    text-decoration: underline;
+}

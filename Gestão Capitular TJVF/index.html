@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Minha Gestão TJVF</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="glass-card-login">
+            <img src="imagens/logo-tjvf.png" alt="Logo TJVF" class="logo-img">
+            
+            <h1>Bem-vindo</h1>
+            <p class="subtitle">Faça login no Minha Gestão TJVF</p>
+
+            <form>
+                <div class="form-group">
+                    <label for="id-demolay">ID DeMolay</label>
+                    <input type="number" id="id-demolay" placeholder="Insira seu ID" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="button" class="btn-login" onclick="fazerLogin()">ENTRAR</button>
+            </form>
+
+            <a href="recuperar_senha/recuperar.html" class="forgot-password">Esqueceu sua senha?</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+/* REGISTROS.CSS
+   Estilos específicos para a página de Histórico de Movimentações
+*/
+
+/* 1. Importa a base visual do Dashboard Admin */
+@import url('dashboard-admin.css');
+
+/* =========================================
+   ÁREA DE FILTROS E RESUMO
+   ========================================= */
+
+.filters-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filters-container select {
+    background: rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+/* Card de Resumo */
+.summary-box {
+    margin-bottom: 25px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-item label {
+    display: block;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 5px;
+}
+
+.summary-item h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* =========================================
+   LISTA DE MOVIMENTAÇÕES (FEED)
+   ========================================= */
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 8px;
+    padding-bottom: 20px;
+}
+
+/* Scrollbar */
+.history-list::-webkit-scrollbar { width: 6px; }
+.history-list::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 4px; }
+.history-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+.history-list::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* =========================================
+   ITEM INDIVIDUAL
+   ========================================= */
+
+.history-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(2px);
+}
+
+/* Lado Esquerdo */
+.item-left { display: flex; align-items: center; gap: 15px; }
+
+.item-icon {
+    width: 45px; height: 45px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.item-details h4 { margin: 0; font-size: 1rem; font-weight: 500; color: white; }
+.item-details p {
+    margin: 4px 0 0 0;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Lado Direito */
+.item-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.item-value { font-weight: 700; font-size: 1.1rem; display: block; }
+
+/* --- BOTÕES --- */
+
+/* Botão Exportar PDF (NOVO) */
+.btn-pdf {
+    background: #ef4444; /* Vermelho */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    width: 50px;
+    height: 44px; /* Altura para combinar com o input */
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+}
+
+.btn-pdf:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+/* Botão Ver Comprovante */
+.btn-receipt {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.2s;
+    text-decoration: none;
+}
+.btn-receipt:hover { background: white; color: black; border-color: white; }
+
+/* Botão Excluir (Lixeira) */
+.btn-delete {
+    background: rgba(248, 113, 113, 0.15);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    color: #f87171;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    margin-left: 8px;
+}
+
+.btn-delete:hover {
+    background: #f87171;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(248, 113, 113, 0.4);
+}
+
+/* =========================================
+   UTILITÁRIOS DE CORES
+   ========================================= */
+.border-green { border-left-color: #4ade80; }
+.text-green { color: #4ade80; }
+.bg-green-soft { background: rgba(74, 222, 128, 0.15); color: #4ade80; box-shadow: 0 0 10px rgba(74, 222, 128, 0.1); }
+
+.border-red { border-left-color: #f87171; }
+.text-red { color: #f87171; }
+.bg-red-soft { background: rgba(248, 113, 113, 0.15); color: #f87171; box-shadow: 0 0 10px rgba(248, 113, 113, 0.1); }
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+@media (max-width: 600px) {
+    .filters-container { grid-template-columns: 1fr; gap: 10px; }
+    .item-details h4 { font-size: 0.9rem; }
+    .item-icon { width: 35px; height: 35px; font-size: 1rem; }
+}

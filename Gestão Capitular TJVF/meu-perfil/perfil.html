@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - TJVF</title>
+    
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="profile-container glass-card">
+        
+        <header class="profile-header">
+            <a href="../inicio/inicio.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            
+            <div class="avatar-area">
+                <img src="../imagens/icon-padrão.png" alt="Avatar" class="profile-avatar" id="img-avatar">
+                
+                <input type="file" id="input-foto" accept="image/*" hidden onchange="subirFoto()">
+                
+                <button type="button" class="edit-avatar-btn" onclick="document.getElementById('input-foto').click()">
+                    <i class="fa-solid fa-camera"></i>
+                </button>
+            </div>
+            
+            <h2 id="display-name">Carregando...</h2>
+            <span class="role-badge" id="display-role">Membro</span>
+        </header>
+
+        <form id="form-perfil" onsubmit="event.preventDefault(); salvarDados();">
+            
+            <div class="input-group">
+                <label>Nome Completo</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="nome" readonly class="blocked">
+                    <i class="fa-solid fa-lock lock-icon"></i>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>ID DeMolay</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-id-card"></i>
+                        <input type="text" id="id_demolay" readonly class="blocked">
+                        <i class="fa-solid fa-lock lock-icon"></i>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Cargo Oficial</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <input type="text" id="cargo_oficial" readonly class="blocked" placeholder="Sem cargo">
+                        <i class="fa-solid fa-lock lock-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <p style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 15px; font-style: italic; text-align: center;">
+                Caso os dados estejam errados, solicite ao Mestre Conselheiro ou ao Escrivão para realizar a alteração.
+            </p>
+
+            <div class="divider"></div>
+            <h3><i class="fa-solid fa-pen-to-square"></i> Dados Editáveis</h3>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>CPF</label>
+                    <div class="input-wrapper editable">
+                        <i class="fa-solid fa-address-card"></i>
+                        <input type="text" id="cpf" placeholder="000.000.000-00">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Data de Nascimento</label>
+                    <div class="input-wrapper editable">
+                        <i class="fa-solid fa-calendar"></i>
+                        <input type="date" id="nascimento">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>E-mail</label>
+                    <div class="input-wrapper editable">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Seu melhor e-mail">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Telefone</label>
+                    <div class="input-wrapper editable">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <input type="tel" id="telefone" placeholder="(00) 00000-0000">
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group" style="margin-top: 15px;">
+                <label style="color: #ffda79;">Trocar Senha (Opcional)</label>
+                <div class="input-wrapper editable" style="border: 1px solid rgba(255, 218, 121, 0.3);">
+                    <i class="fa-solid fa-key" style="color: #ffda79;"></i>
+                    <input type="password" id="nova_senha" placeholder="Digite apenas se quiser mudar a senha">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-save" id="btn-salvar">
+                Salvar Alterações
+            </button>
+
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="perfil.js"></script>
+
+</body>
+</html>

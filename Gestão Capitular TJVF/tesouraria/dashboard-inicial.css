@@ -1,0 +1,247 @@
+/* ============================================================
+   PAINEL DO MEMBRO - CSS DEFINITIVO (DASHBOARD + MODAIS)
+   ============================================================ */
+
+/* --- CONFIGURAÇÕES GERAIS --- */
+body {
+    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../imagens/fundo-login.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: 'Segoe UI', 'Times New Roman', sans-serif;
+    padding: 20px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.dashboard-container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* --- EFEITO DE VIDRO (GLASS CARD) --- */
+.glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* --- CABEÇALHO --- */
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-top: 10px;
+}
+
+.user-info { display: flex; align-items: center; gap: 15px; }
+
+.header-logo {
+    width: 55px; height: 55px; border-radius: 50%;
+    object-fit: cover; border: 2px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+}
+
+.text-info { display: flex; flex-direction: column; }
+.welcome-text { font-size: 0.85rem; opacity: 0.7; margin: 0; }
+.text-info h2 { margin: 0; font-size: 1.4rem; font-weight: 600; }
+.role-badge {
+    font-size: 0.7rem; background: rgba(255,255,255,0.15);
+    padding: 2px 8px; border-radius: 10px; width: fit-content; margin-top: 2px;
+}
+
+.btn-logout {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: white; width: 40px; height: 40px; border-radius: 50%;
+    cursor: pointer; transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+}
+.btn-logout:hover { background: rgba(255,255,255,0.25); transform: scale(1.05); }
+
+/* --- 1. GRID DE MÉTRICAS (TOPO) --- */
+.stats-grid-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-box {
+    display: flex; align-items: center; gap: 15px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    transition: transform 0.3s;
+}
+.stat-box:hover { transform: translateY(-3px); }
+
+/* Ícones Redondos */
+.icon-stat, .icon-box {
+    width: 45px; height: 45px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+}
+.icon-box { width: 50px; height: 50px; font-size: 1.4rem; margin-bottom: 10px; }
+
+.info-stat p { font-size: 0.8rem; opacity: 0.7; margin: 0 0 4px 0; }
+.info-stat h3 { font-size: 1.2rem; margin: 0; font-weight: 700; }
+
+/* --- 2. ÁREA DE DESTAQUE (GRÁFICO) --- */
+.featured-section { margin-bottom: 25px; width: 100%; }
+
+.chart-card-large {
+    padding: 25px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+}
+.chart-header {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+.chart-header h3 { font-size: 1.1rem; font-weight: 600; margin: 0; color: white; opacity: 0.9; }
+.chart-header i { color: #a8a29e; }
+.chart-container-large { position: relative; height: 280px; width: 100%; max-width: 500px; }
+
+/* --- 3. GRID DE AÇÕES --- */
+.actions-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+.menu-card {
+    padding: 20px; text-align: center; cursor: pointer;
+    transition: all 0.3s ease; text-decoration: none; color: white;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 100%;
+}
+.menu-card:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-5px); }
+
+.card-text h3 { font-size: 0.95rem; margin: 0 0 5px 0; font-weight: 600; }
+.card-text p { font-size: 0.75rem; opacity: 0.6; margin: 0; }
+
+/* --- CORES UTILITÁRIAS --- */
+.blue { background: rgba(96, 165, 250, 0.15); color: #60a5fa; box-shadow: 0 0 15px rgba(96, 165, 250, 0.1); }
+.green { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+.purple { background: rgba(192, 132, 252, 0.15); color: #c084fc; }
+.orange { background: rgba(251, 146, 60, 0.15); color: #fb923c; }
+
+/* Status Cores */
+.status-pago { color: #4ade80; }
+.status-pendente { color: #fb923c; }
+.status-analise { color: #60a5fa; }
+.badge-fatura {
+    display: inline-block; font-size: 0.7rem; padding: 3px 10px;
+    border-radius: 12px; margin-top: 8px; font-weight: bold; text-transform: uppercase;
+}
+
+/* ==================================================
+   ESTILOS DOS MODAIS (PAGAMENTO E LISTA)
+   ================================================== */
+
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+    display: flex; justify-content: center; align-items: center; z-index: 2000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: #1a1a1a; padding: 25px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    color: white;
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h3 { font-size: 1.1rem; color: white; display: flex; gap: 10px; align-items: center; }
+.btn-close { background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; }
+.btn-close:hover { color: #f87171; }
+
+/* --- SELETOR DE PAGAMENTO (PIX / DINHEIRO) --- */
+.payment-selector { display: flex; gap: 15px; margin-bottom: 15px; }
+
+.payment-option {
+    flex: 1; background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;
+    padding: 15px; text-align: center; cursor: pointer; transition: all 0.2s;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.payment-option i { font-size: 1.5rem; }
+
+/* Estado Ativo */
+.payment-option.active {
+    background: rgba(74, 222, 128, 0.15); border-color: #4ade80;
+    color: #4ade80; box-shadow: 0 0 15px rgba(74, 222, 128, 0.1);
+}
+.payment-option:hover:not(.active) { background: rgba(255, 255, 255, 0.1); }
+
+/* --- INPUTS ESCUROS (MODAL) --- */
+.input-dark {
+    width: 100%; padding: 12px; background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px;
+    color: white; font-size: 0.95rem; outline: none; margin-top: 5px;
+}
+.input-dark:focus { border-color: #4ade80; }
+.form-group-modal { margin-bottom: 15px; }
+.form-group-modal label { font-size: 0.8rem; color: #aaa; }
+
+/* Ícone de calendário branco */
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+/* Select branco */
+select.input-dark option { background: #1a1a1a; color: white; }
+
+/* --- LISTA DE FATURAS --- */
+.faturas-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.fatura-item {
+    background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.btn-pagar-small {
+    background: #fb923c; color: #1a0a02; border: none; padding: 6px 14px;
+    border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer;
+}
+.btn-pagar-small:hover { filter: brightness(1.1); }
+
+.summary-card-modal { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; text-align: center; }
+
+/* --- UPLOAD & PIX --- */
+.pix-box { display: flex; gap: 10px; margin-bottom: 20px; }
+.pix-box input {
+    width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: white; padding: 10px; border-radius: 8px; text-align: center;
+}
+.btn-copy { background: #4ade80; border: none; border-radius: 8px; width: 40px; cursor: pointer; color: #064e3b; }
+
+.file-wrapper {
+    border: 2px dashed rgba(255,255,255,0.3); padding: 20px; text-align: center;
+    border-radius: 10px; position: relative; cursor: pointer; margin-top: 5px;
+}
+.file-wrapper input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-wrapper:hover { border-color: #4ade80; background: rgba(255,255,255,0.05); }
+
+.btn-save-modal {
+    width: 100%; padding: 14px; background: #4ade80; color: #052e16;
+    border: none; border-radius: 12px; font-weight: bold; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+}
+.btn-save-modal:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 480px) {
+    .stats-grid-top { grid-template-columns: 1fr; }
+    .actions-grid { grid-template-columns: 1fr 1fr; }
+    .dashboard-container { padding: 10px; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesouraria - Minha Gestão TJVF</title>
+    
+    <link rel="stylesheet" href="dashboard-inicial.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <header class="dash-header">
+            <div class="user-info">
+                <img src="../../imagens/icon-padrão.png" alt="Avatar" class="header-logo" id="header-avatar">
+                <div class="text-info">
+                    <p class="welcome-text" id="saudacao-texto">Bem-vindo,</p>
+                    <h2 id="user-name">Carregando...</h2>
+                    <span id="user-role" class="role-badge">...</span>
+                </div>
+            </div>
+            
+            <button onclick="window.location.href='../../inicio/inicio.html'" class="btn-logout" title="Voltar ao início">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </header>
+
+        <div class="stats-grid-top">
+            <div class="glass-card stat-box">
+                <div class="icon-stat blue">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div class="info-stat">
+                    <p>Saldo do Capítulo</p>
+                    <h3 id="saldo-total">R$ 0,00</h3>
+                </div>
+            </div>
+
+            <div class="glass-card stat-box">
+                <div class="icon-stat green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="info-stat">
+                    <p>Minha Mensalidade</p>
+                    <h3 id="status-fatura-topo" class="status-pendente">---</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="featured-section">
+            <div class="glass-card chart-card-large">
+                <div class="chart-header">
+                    <h3>Destinação de Recursos (Saídas)</h3>
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <div class="chart-container-large">
+                    <canvas id="financeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions-grid">
+            
+            <div class="glass-card menu-card" onclick="window.location.href='../registros/registros.html'">
+                <div class="icon-box blue">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div class="card-text">
+                    <h3>Movimentações</h3>
+                    <p>Histórico completo</p>
+                </div>
+            </div>
+
+            <div class="glass-card menu-card" onclick="abrirModalFaturas()">
+                <div class="icon-box purple">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+                <div class="card-text">
+                    <h3>Minhas Faturas</h3>
+                    <p>Central de Mensalidade</p>
+                    <span id="status-fatura-card" class="badge-fatura">...</span>
+                </div>
+            </div>
+
+            <div class="glass-card menu-card" onclick="window.location.href='../registros/registros.html'">
+                <div class="icon-box green">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <div class="card-text">
+                    <h3>Relatórios</h3>
+                    <p>Balancetes e Atas</p>
+                </div>
+            </div>
+
+            <div class="glass-card menu-card" onclick="alert('Em breve: Auditoria detalhada!')">
+                <div class="icon-box orange">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <div class="card-text">
+                    <h3>Auditoria</h3>
+                    <p>Transparência</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="modal-faturas" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-card" style="max-width: 500px; width: 95%;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-list-ul"></i> Central de Mensalidades</h3>
+                <button onclick="fecharModalFaturas()" class="btn-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="summary-card-modal">
+                    <p>Valor Atual da Mensalidade</p>
+                    <h2 id="modal-valor-base" style="color: #4ade80;">R$ --,--</h2>
+                </div>
+                
+                <h4 style="margin: 20px 0 10px 0; font-size: 0.9rem; opacity: 0.7;">Histórico de Pagamentos</h4>
+                
+                <div id="lista-faturas-container" class="faturas-list">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-pagar" class="modal-overlay" style="display: none; z-index: 2100;">
+        <div class="modal-content glass-card" style="max-width: 400px; width: 95%;">
+            
+            <div class="modal-header" style="margin-bottom: 10px;">
+                <h3><i class="fa-solid fa-hand-holding-dollar" style="color: #4ade80;"></i> Pagamento</h3>
+                <button onclick="fecharModalPagar()" class="btn-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="modal-body">
+                
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 5px;">Total a Pagar</p>
+                    <h2 id="pagar-valor-display" style="font-size: 2rem; color: #4ade80; font-weight: 700;">R$ --,--</h2>
+                </div>
+
+                <div class="payment-selector">
+                    <div class="payment-option active" id="opt-pix" onclick="alternarMetodo('pix')">
+                        <i class="fa-brands fa-pix"></i>
+                        <span>PIX</span>
+                    </div>
+                    <div class="payment-option" id="opt-dinheiro" onclick="alternarMetodo('dinheiro')">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <span>Dinheiro</span>
+                    </div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+                <div id="area-pix" class="payment-area">
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;">1. Copie a chave PIX:</p>
+                    <div class="pix-box">
+                        <input type="text" id="chave-pix-input" readonly>
+                        <button onclick="copiarPix()" class="btn-copy"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;">2. Envie o comprovante:</p>
+                    <div class="upload-area">
+                        <div class="file-wrapper">
+                            <input type="file" id="arquivo-comprovante" accept="image/*,.pdf">
+                            <span id="file-label"><i class="fa-solid fa-cloud-arrow-up"></i> Selecionar Arquivo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="area-dinheiro" class="payment-area" style="display: none;">
+                    <p style="font-size: 0.9rem; margin-bottom: 15px;">Agende a entrega ao Tesoureiro:</p>
+                    
+                    <div class="form-group-modal">
+                        <label>Data da Entrega</label>
+                        <input type="date" id="dinheiro-data" class="input-dark">
+                    </div>
+
+                    <div class="form-group-modal">
+                        <label>Local de Entrega</label>
+                        <select id="dinheiro-local" class="input-dark">
+                            <option value="">Selecione...</option>
+                            <option value="Loja Maçônica">Loja Maçônica (Reunião)</option>
+                            <option value="Trabalho">Local de Trabalho</option>
+                            <option value="Outros">Combinar no WhatsApp</option>
+                        </select>
+                    </div>
+                </div>
+
+                <input type="hidden" id="id-fatura-selecionada">
+                <input type="hidden" id="metodo-selecionado" value="pix">
+
+            </div>
+
+            <div class="modal-footer" style="margin-top: 20px;">
+                <button onclick="confirmarPagamento()" class="btn-save-modal" style="background: #4ade80; color: #064e3b;">
+                    <i class="fa-solid fa-check"></i> Confirmar Pagamento
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="dashboard-inicial.js"></script>
+</body>
+</html>

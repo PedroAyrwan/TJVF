@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha - TJVF</title>
+    
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <img src="../imagens/logo-tjvf.png" alt="Logo TJVF" class="logo-img">
+            
+            <h2>Recuperar Senha</h2>
+            <p class="subtitle" style="margin-bottom: 25px;">Informe seu ID, E-mail ou CPF para receber o link de redefinição.</p>
+
+            <form onsubmit="event.preventDefault(); solicitarRecuperacao();">
+                <div class="form-group">
+                    <input type="text" id="recovery-input" placeholder="Digite seu ID, E-mail ou CPF" required style="padding: 15px;">
+                </div>
+
+                <button type="submit" class="btn-login">ENVIAR LINK</button>
+                
+                <div style="margin-top: 20px;">
+                    <a href="../index.html" style="text-decoration: none; color: #666; font-size: 0.9rem;">Voltar para o Login</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="recuperar.js"></script>
+
+</body>
+</html>

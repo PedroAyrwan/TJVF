@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico - Minha Gestão TJVF</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="registros.css">
+    <style>
+        /* Estilo rápido para alinhar os 3 filtros na mesma linha em telas maiores */
+        .filters-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        #filtro-categoria {
+            grid-column: span 2; /* Categoria ocupa a linha toda ou ajuste conforme preferir */
+        }
+        @media (min-width: 600px) {
+            .filters-container {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            #filtro-categoria {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <header class="dash-header">
+            <div class="user-info">
+                <div class="text-info">
+                    <p class="welcome-text">Movimentações</p>
+                    <h2>Histórico Completo</h2>
+                </div>
+            </div>
+            <button onclick="window.location.href='dashboard-admin.html'" class="btn-logout">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </header>
+
+        <div class="search-container" style="margin-bottom: 10px; display: flex; gap: 10px;">
+            <input type="text" id="search-registros" class="search-bar" placeholder="🔍 Buscar por nome ou descrição...">
+            
+            <button onclick="exportarRelatorioPDF()" class="btn-pdf" title="Baixar Relatório em PDF">
+                <i class="fa-solid fa-file-pdf"></i>
+            </button>
+        </div>
+
+        <div class="glass-card filters-container">
+            <select id="filtro-mes" class="modal-input">
+                <option value="todos">Todos os Meses</option>
+                <option value="01">Janeiro</option>
+                <option value="02">Fevereiro</option>
+                <option value="03">Março</option>
+                <option value="04">Abril</option>
+                <option value="05">Maio</option>
+                <option value="06">Junho</option>
+                <option value="07">Julho</option>
+                <option value="08">Agosto</option>
+                <option value="09">Setembro</option>
+                <option value="10">Outubro</option>
+                <option value="11">Novembro</option>
+                <option value="12">Dezembro</option>
+            </select>
+
+            <select id="filtro-tipo" class="modal-input">
+                <option value="todos">Tudo (Entrada/Saída)</option>
+                <option value="entrada">Apenas Entradas</option>
+                <option value="saida">Apenas Saídas</option>
+            </select>
+
+            <select id="filtro-categoria" class="modal-input">
+                <option value="todos">Todas Categorias</option>
+                <optgroup label="Entradas">
+                    <option value="Mensalidade">Mensalidade</option>
+                    <option value="Doação">Doação</option>
+                    <option value="Venda">Venda</option>
+                </optgroup>
+                <optgroup label="Saídas">
+                    <option value="Serviços Administrativos">Serviços Administrativos</option>
+                    <option value="Ritualística">Ritualística</option>
+                    <option value="Filantropia">Filantropia</option>
+                    <option value="Eventos">Eventos</option>
+                    <option value="Transportes">Transportes</option>
+                    <option value="Vestes">Vestes</option>
+                </optgroup>
+                <option value="Geral">Geral / Outros</option>
+            </select>
+        </div>
+
+        <div class="glass-card summary-box">
+            <div class="summary-item">
+                <label>Total Entradas</label>
+                <h3 class="text-green" id="resumo-entradas">R$ 0,00</h3>
+            </div>
+            <div class="summary-item" style="text-align: right;">
+                <label>Total Saídas</label>
+                <h3 class="text-red" id="resumo-saidas">R$ 0,00</h3>
+            </div>
+        </div>
+
+        <div id="lista-historico" class="history-list">
+            <p style="text-align: center; opacity: 0.5; padding: 30px;">
+                <i class="fa-solid fa-spinner fa-spin"></i> Carregando movimentações...
+            </p>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="registros.js"></script>
+</body>
+</html>

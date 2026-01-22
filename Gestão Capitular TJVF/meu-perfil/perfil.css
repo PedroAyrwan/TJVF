@@ -1,0 +1,221 @@
+/* --- CONFIGURAÇÃO GERAL (Layout Seguro) --- */
+body {
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../imagens/fundo-login.jpg');
+    
+    background-size: cover;       
+    background-position: center;  
+    background-attachment: fixed; 
+    background-repeat: no-repeat;
+    
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    
+    /* --- ESTRUTURA PARA NÃO ENCOSTAR NAS BORDAS --- */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    /* Margem de segurança fixa: Topo/Baixo 50px, Lados 20px */
+    padding: 50px 20px;    
+    
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* --- CARTÃO DE VIDRO --- */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    
+    padding: 25px 25px 35px 25px;
+    
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    
+    /* Centraliza o card na tela */
+    margin: auto; 
+    
+    text-align: left;
+    position: relative; 
+}
+
+/* --- CABEÇALHO --- */
+.profile-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    /* Espaço extra no topo para o botão não ficar apertado */
+    padding-top: 15px; 
+}
+
+/* --- BOTÃO VOLTAR (Estilo idêntico ao Sair do Início) --- */
+.back-btn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    
+    /* Formato Bolinha */
+    width: 35px;  
+    height: 35px; 
+    border-radius: 50%;
+    
+    /* Efeito Vidro Exato */
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    
+    color: white;
+    text-decoration: none;
+    
+    /* Centraliza o ícone */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    font-size: 0.9rem;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.back-btn:hover { 
+    background: rgba(255, 255, 255, 0.4); 
+    transform: scale(1.1);
+}
+
+/* --- ÁREA DO AVATAR --- */
+.avatar-area {
+    position: relative;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 10px;
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.3);
+    background: white;
+}
+
+.edit-avatar-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #007bff;
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.8rem;
+    z-index: 10;
+    transition: 0.2s;
+}
+
+.edit-avatar-btn:hover { transform: scale(1.1); }
+
+#display-name { margin: 0; font-size: 1.3rem; }
+.role-badge { 
+    background: rgba(255,255,255,0.2); 
+    padding: 2px 10px; 
+    border-radius: 10px; 
+    font-size: 0.75rem;
+}
+
+/* --- FORMULÁRIO --- */
+.input-group { margin-bottom: 12px; text-align: left; }
+
+.input-group label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.8);
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(0,0,0,0.3);
+    border-radius: 6px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+}
+
+.input-wrapper i { 
+    color: rgba(255,255,255,0.5); 
+    width: 20px; 
+    text-align: center; 
+    font-size: 0.9rem;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 10px 8px;
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.input-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Ícone do Calendário */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    opacity: 0.6;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Estilos de Bloqueio e Edição */
+.blocked { color: rgba(255,255,255,0.6); cursor: not-allowed; font-weight: 500;}
+.lock-icon { font-size: 0.7rem; margin-left: 5px; opacity: 0.7;}
+
+.editable { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+.editable:focus-within { border-color: #007bff; background: rgba(255,255,255,0.15); }
+
+.row { display: flex; gap: 10px; }
+.row .input-group { flex: 1; } 
+
+.divider { height: 1px; background: rgba(255,255,255,0.1); margin: 15px 0 10px; }
+
+h3 { font-size: 0.9rem; margin-bottom: 10px; color: #4ade80; display: flex; align-items: center; gap: 6px; }
+
+/* --- BOTÃO SALVAR --- */
+.btn-save {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-save:hover { background: #0056b3; }
+.btn-save:disabled { background: #555; cursor: not-allowed; }
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 480px) {
+    .row {
+        flex-direction: column;
+        gap: 0;
+    }
+}

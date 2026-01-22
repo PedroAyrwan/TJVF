@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Definir Nova Senha - TJVF</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <img src="../imagens/logo-tjvf.png" alt="Logo TJVF" class="logo-img">
+            
+            <h2>Nova Senha</h2>
+            <p class="subtitle">Crie uma nova senha segura.</p>
+
+            <form id="form-nova-senha">
+                <div class="form-group">
+                    <label for="new-password">Nova Senha</label>
+                    <input type="password" id="new-password" placeholder="Mínimo 6 caracteres" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirmar Senha</label>
+                    <input type="password" id="confirm-password" placeholder="Repita a senha" required>
+                </div>
+
+                <button type="button" class="btn-login" onclick="salvarNovaSenha()">SALVAR NOVA SENHA</button>
+            </form>
+            
+            <p id="status-msg" style="margin-top: 15px; font-size: 0.9rem; text-align:center;"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="nova-senha.js"></script>
+
+</body>
+</html>
